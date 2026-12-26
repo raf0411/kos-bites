@@ -24,43 +24,45 @@ struct RecipeDetailView: View {
                             showPopup = false
                         }
                     
-                    VStack(alignment: .leading, spacing: 24) {
-                        Text("Directions")
-                            .font(.custom("PressStart2P-Regular", size: 16))
-                            .foregroundStyle(.appBrown2)
-                        
-                        ForEach(Array(zip(recipe.directions.indices, recipe.directions)), id: \.1) { index, direction in
-                            VStack(alignment: .leading, spacing: 16) {
-                                Text("Step \(index+1)")
-                                    .font(.custom("PressStart2P-Regular", size: 14))
-                                    .foregroundStyle(.appBrown2)
-                                Text(direction)
-                                    .font(.custom("PressStart2P-Regular", size: 10))
-                                    .lineHeight(.exact(points: 20))
-                                    .foregroundStyle(.white)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
+                            Text("Directions")
+                                .font(.custom("PressStart2P-Regular", size: 16))
+                                .foregroundStyle(.appBrown2)
+                            
+                            ForEach(Array(zip(recipe.directions.indices, recipe.directions)), id: \.1) { index, direction in
+                                VStack(alignment: .leading, spacing: 16) {
+                                    Text("Step \(index+1)")
+                                        .font(.custom("PressStart2P-Regular", size: 14))
+                                        .foregroundStyle(.appBrown2)
+                                    Text(direction)
+                                        .font(.custom("PressStart2P-Regular", size: 10))
+                                        .lineHeight(.exact(points: 20))
+                                        .foregroundStyle(.white)
+                                }
                             }
                         }
-                    }
-                    .navigationBarBackButtonHidden(true)
-                    .padding(24)
-                    .background {
-                        Rectangle()
-                            .stroke(.appBrown1, lineWidth: 6)
-                            .fill(.appYellow1)
-                    }
-                    .shadow(radius: 10)
-                    .padding(.horizontal, 40)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button(action: {
-                                showPopup = false
-                            }, label: {
-                                Image(systemName: "xmark")
-                                    .foregroundStyle(.appOrange)
-                                    .font(.title)
-                            })
+                        .navigationBarBackButtonHidden(true)
+                        .padding(24)
+                        .background {
+                            Rectangle()
+                                .stroke(.appBrown1, lineWidth: 6)
+                                .fill(.appYellow1)
                         }
-                        .sharedBackgroundVisibility(.hidden)
+                        .shadow(radius: 10)
+                        .padding(.horizontal, 40)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button(action: {
+                                    showPopup = false
+                                }, label: {
+                                    Image(systemName: "xmark")
+                                        .foregroundStyle(.appOrange)
+                                        .font(.title)
+                                })
+                            }
+                            .sharedBackgroundVisibility(.hidden)
+                        }
                     }
                 } else {
                     ScrollView {
