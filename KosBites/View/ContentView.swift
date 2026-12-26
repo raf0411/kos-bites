@@ -252,7 +252,7 @@ struct ContentView: View {
                     .sharedBackgroundVisibility(.hidden)
                     
                     ToolbarItem(placement: .primaryAction) {
-                        FavoriteNavigationLink()
+                        FavoriteNavigationLink(recipes: $recipes)
                     }
                     .sharedBackgroundVisibility(.hidden)
                 }

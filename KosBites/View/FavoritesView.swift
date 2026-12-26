@@ -8,11 +8,45 @@
 import SwiftUI
 
 struct FavoritesView: View {
+    let columns = [
+        GridItem(.flexible(), spacing: 16)
+    ]
+    @Binding var recipes: [Recipe]
+    
     var body: some View {
-        Text("Favorites View")
+        NavigationStack {
+            ZStack {
+                Color.appBackground
+                    .ignoresSafeArea()
+                
+                VStack {
+                    ScrollView {
+                        LazyVGrid(columns: columns, spacing: 32) {
+                            ForEach($recipes.filter { $0.wrappedValue.isFavorite } ) { recipe in
+                                RecipeCard(recipe: recipe)
+                            }
+                        }
+                    }
+                }
+                .navigationBarBackButtonHidden(true)
+                .padding(16)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        BackButton()
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                }
+                .toolbar {
+                    ToolbarItem(placement: .title) {
+                        Text("Saves")
+                            .font(AppFonts.body(24))
+                            .fixedSize(horizontal: true, vertical: false)
+                            .foregroundStyle(.appYellow2)
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                }
+                .padding(.top, 48)
+            }
+        }
     }
-}
-
-#Preview {
-    FavoritesView()
 }

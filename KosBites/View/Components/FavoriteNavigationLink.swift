@@ -23,8 +23,10 @@ struct PressScaleStyle: ButtonStyle {
 }
 
 struct FavoriteNavigationLink: View {
+    @Binding var recipes: [Recipe]
+    
     var body: some View {
-        NavigationLink(destination: FavoritesView()){
+        NavigationLink(destination: FavoritesView(recipes: $recipes)){
             Image("HeartFull")
                 .resizable()
                 .interpolation(.none)
@@ -34,8 +36,4 @@ struct FavoriteNavigationLink: View {
         }
         .buttonStyle(PressScaleStyle())
     }
-}
-
-#Preview {
-    FavoriteNavigationLink()
 }
